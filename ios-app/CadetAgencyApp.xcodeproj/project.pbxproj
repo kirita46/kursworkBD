@@ -1,0 +1,410 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		63AF404F1CE34447BB79701F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02844B7BF1CBEE1A0BE7090E /* Models.swift */; };
+		98B3331AA6E736E7A154BB81 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FCE52195A272F8BF8BA71D /* API.swift */; };
+		BED024123A8B09411D6C2971 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 448ECC9803FD27DF3787CCAE /* Views.swift */; };
+		D0745D9C85EAB410A163E84F /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C55CDFA9861D5C0CA0088F /* Analytics.swift */; };
+		DA43794DA718860DC6E11A52 /* CadetAgencyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB70D0F61F02F73DFE001E50 /* CadetAgencyApp.swift */; };
+		F104D99DC710F2C7AE955E4D /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45E8AA44CC852373CA7427F /* ScreenshotTests.swift */; };
+		FB93ABECC2232E2D114AB406 /* DocsSettingsHelp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72FD7B19250A56E481C44250 /* DocsSettingsHelp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		67FAD44AECAB4EB16539FA10 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D7B31CF98AE4A0A57002397D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C60A5D6AD75FD158205C5C05;
+			remoteInfo = CadetAgencyApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02844B7BF1CBEE1A0BE7090E /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		448ECC9803FD27DF3787CCAE /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		68FC1CBEEA86B5805F266B70 /* CadetAgencyApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CadetAgencyApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		72FD7B19250A56E481C44250 /* DocsSettingsHelp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocsSettingsHelp.swift; sourceTree = "<group>"; };
+		7D3A9CA39ABDAA6E8B37426C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C49D7BB072F5FDC97BB0BCEE /* CadetAgencyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CadetAgencyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C4C55CDFA9861D5C0CA0088F /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
+		DB70D0F61F02F73DFE001E50 /* CadetAgencyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CadetAgencyApp.swift; sourceTree = "<group>"; };
+		F2FCE52195A272F8BF8BA71D /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
+		F45E8AA44CC852373CA7427F /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		3CEFE099BA84DEE04E92A1CB = {
+			isa = PBXGroup;
+			children = (
+				F047A0E47D72D8CA8FBB3DEA /* CadetAgencyApp */,
+				F757A69CEF032DE0E60C2EE2 /* CadetAgencyUITests */,
+				72A398EDF1B8F1B965B89507 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		72A398EDF1B8F1B965B89507 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				68FC1CBEEA86B5805F266B70 /* CadetAgencyApp.app */,
+				C49D7BB072F5FDC97BB0BCEE /* CadetAgencyUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F047A0E47D72D8CA8FBB3DEA /* CadetAgencyApp */ = {
+			isa = PBXGroup;
+			children = (
+				C4C55CDFA9861D5C0CA0088F /* Analytics.swift */,
+				F2FCE52195A272F8BF8BA71D /* API.swift */,
+				DB70D0F61F02F73DFE001E50 /* CadetAgencyApp.swift */,
+				72FD7B19250A56E481C44250 /* DocsSettingsHelp.swift */,
+				7D3A9CA39ABDAA6E8B37426C /* Info.plist */,
+				02844B7BF1CBEE1A0BE7090E /* Models.swift */,
+				448ECC9803FD27DF3787CCAE /* Views.swift */,
+			);
+			path = CadetAgencyApp;
+			sourceTree = "<group>";
+		};
+		F757A69CEF032DE0E60C2EE2 /* CadetAgencyUITests */ = {
+			isa = PBXGroup;
+			children = (
+				F45E8AA44CC852373CA7427F /* ScreenshotTests.swift */,
+			);
+			path = CadetAgencyUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		029D1652601FA5211C2C3321 /* CadetAgencyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14A0306DD4169AC49F21336C /* Build configuration list for PBXNativeTarget "CadetAgencyUITests" */;
+			buildPhases = (
+				DB2C08C604172A1236768698 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				778E8B308A14CE99EEB88A89 /* PBXTargetDependency */,
+			);
+			name = CadetAgencyUITests;
+			packageProductDependencies = (
+			);
+			productName = CadetAgencyUITests;
+			productReference = C49D7BB072F5FDC97BB0BCEE /* CadetAgencyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		C60A5D6AD75FD158205C5C05 /* CadetAgencyApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2D9D777E553CBF5EDF82BD50 /* Build configuration list for PBXNativeTarget "CadetAgencyApp" */;
+			buildPhases = (
+				CF79AA215E580A44B0A9BF8C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CadetAgencyApp;
+			packageProductDependencies = (
+			);
+			productName = CadetAgencyApp;
+			productReference = 68FC1CBEEA86B5805F266B70 /* CadetAgencyApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D7B31CF98AE4A0A57002397D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					029D1652601FA5211C2C3321 = {
+						TestTargetID = C60A5D6AD75FD158205C5C05;
+					};
+				};
+			};
+			buildConfigurationList = EC462FD16637C6C6486373AE /* Build configuration list for PBXProject "CadetAgencyApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3CEFE099BA84DEE04E92A1CB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 72A398EDF1B8F1B965B89507 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C60A5D6AD75FD158205C5C05 /* CadetAgencyApp */,
+				029D1652601FA5211C2C3321 /* CadetAgencyUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CF79AA215E580A44B0A9BF8C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98B3331AA6E736E7A154BB81 /* API.swift in Sources */,
+				D0745D9C85EAB410A163E84F /* Analytics.swift in Sources */,
+				DA43794DA718860DC6E11A52 /* CadetAgencyApp.swift in Sources */,
+				FB93ABECC2232E2D114AB406 /* DocsSettingsHelp.swift in Sources */,
+				63AF404F1CE34447BB79701F /* Models.swift in Sources */,
+				BED024123A8B09411D6C2971 /* Views.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB2C08C604172A1236768698 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F104D99DC710F2C7AE955E4D /* ScreenshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		778E8B308A14CE99EEB88A89 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C60A5D6AD75FD158205C5C05 /* CadetAgencyApp */;
+			targetProxy = 67FAD44AECAB4EB16539FA10 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4486CE74E6BCDB3DEED32937 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		8614DD7C1AB3A3A78A4A3891 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ru.nstu.cadetagency.CadetAgencyAppUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CadetAgencyApp;
+			};
+			name = Release;
+		};
+		B95E7F8DD665BAEE0A9B76F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		BBE55E6ADCFA9B1B2A930F8B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = CadetAgencyApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ru.nstu.cadetagency.CadetAgencyApp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CB8E78F97625673F45CD4FE0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = CadetAgencyApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ru.nstu.cadetagency.CadetAgencyApp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F28156D9C46ACE02F803E22B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ru.nstu.cadetagency.CadetAgencyAppUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CadetAgencyApp;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		14A0306DD4169AC49F21336C /* Build configuration list for PBXNativeTarget "CadetAgencyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F28156D9C46ACE02F803E22B /* Debug */,
+				8614DD7C1AB3A3A78A4A3891 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2D9D777E553CBF5EDF82BD50 /* Build configuration list for PBXNativeTarget "CadetAgencyApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB8E78F97625673F45CD4FE0 /* Debug */,
+				BBE55E6ADCFA9B1B2A930F8B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EC462FD16637C6C6486373AE /* Build configuration list for PBXProject "CadetAgencyApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4486CE74E6BCDB3DEED32937 /* Debug */,
+				B95E7F8DD665BAEE0A9B76F1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D7B31CF98AE4A0A57002397D /* Project object */;
+}
