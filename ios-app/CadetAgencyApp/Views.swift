@@ -92,7 +92,9 @@ struct MainTabView: View {
                     .tabItem { Label("Документы", systemImage: "doc.text") }
                     .tag("docs")
             }
-            NavigationStack { HelpView() }
+            NavigationStack {
+                if DemoMode.openGuide { UserGuideView() } else { HelpView() }
+            }
                 .tabItem { Label("Справка", systemImage: "questionmark.circle") }
                 .tag("help")
             NavigationStack { SettingsView() }
@@ -186,6 +188,11 @@ struct EntityScreen: View {
     @State private var editRow: [String: JSONValue]? = nil
     @State private var showDeleteConfirm = false
     @State private var pendingDeleteID: JSONValue? = nil
+    @State private var didAutoOpen = false
+
+    private var effectiveCanWrite: Bool {
+        session.meta?.entities.first(where: { $0.entity == entity })?.canWrite ?? canWrite
+    }
 
     var body: some View {
         List {
@@ -206,7 +213,7 @@ struct EntityScreen: View {
                             }
                         }
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            if canWrite {
+                            if effectiveCanWrite {
                                 Button("Изм.") { editRow = row; showEditor = true }.tint(.blue)
                                 Button("Удалить", role: .destructive) {
                                     pendingDeleteID = row[r.columns.first ?? "id"] ?? .null
@@ -222,7 +229,7 @@ struct EntityScreen: View {
         .searchable(text: $vm.search, prompt: "Поиск")
         .onSubmit(of: .search) { Task { if let t = session.token { await vm.load(entity: entity, token: t) } } }
         .toolbar {
-            if canWrite {
+            if effectiveCanWrite {
                 Button { editRow = nil; showEditor = true } label: { Image(systemName: "plus") }
             }
             Menu("Сорт.") {
@@ -236,7 +243,19 @@ struct EntityScreen: View {
                 }
             }
         }
-        .task { if let t = session.token { await vm.load(entity: entity, token: t) } }
+        .task {
+            if let t = session.token {
+                await vm.load(entity: entity, token: t)
+                if DemoMode.openEditor && !didAutoOpen && effectiveCanWrite {
+                    didAutoOpen = true
+                    editRow = nil
+                    // Даём навигационному переходу завершиться, иначе sheet
+                    // может быть проигнорирован при автоматическом открытии.
+                    try? await Task.sleep(nanoseconds: 900_000_000)
+                    showEditor = true
+                }
+            }
+        }
         .confirmationDialog("Удалить запись?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("Удалить", role: .destructive) {
                 Task {
@@ -289,8 +308,13 @@ struct EntityEditorView: View {
                     } else if response.defaults[col] == .bool(true) || response.defaults[col] == .bool(false) || bools[col] != nil {
                         Toggle(label, isOn: Binding(get: { bools[col] ?? false }, set: { bools[col] = $0 }))
                     } else {
-                        TextField(required ? "\(label) *" : label, text: binding(col))
-                            .textInputAutocapitalization(.never)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(required ? "\(label) *" : label)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            TextField("", text: binding(col))
+                                .textInputAutocapitalization(.never)
+                        }
                     }
                 }
                 if let error { Text(error).foregroundStyle(.red) }

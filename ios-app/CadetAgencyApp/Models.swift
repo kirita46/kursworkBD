@@ -108,6 +108,7 @@ struct AnalyticsResponse: Codable {
     let salaryByType: [AnalyticsBucket]
     let candidatesByStatus: [AnalyticsBucket]
     let employersByCity: [AnalyticsBucket]
+    let candidatesByMonth: [AnalyticsBucket]
 
     enum CodingKeys: String, CodingKey {
         case totals
@@ -115,6 +116,7 @@ struct AnalyticsResponse: Codable {
         case salaryByType = "salary_by_type"
         case candidatesByStatus = "candidates_by_status"
         case employersByCity = "employers_by_city"
+        case candidatesByMonth = "candidates_by_month"
     }
 }
 

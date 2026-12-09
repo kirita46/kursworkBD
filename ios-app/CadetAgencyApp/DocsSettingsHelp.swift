@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 struct DocumentsView: View {
@@ -140,6 +141,8 @@ struct SettingsView: View {
     @EnvironmentObject var session: SessionStore
     @AppStorage("fontScale") private var fontScale: Double = 1.0
     @AppStorage("appTheme") private var appTheme: String = "system"
+    @AppStorage("accentColor") private var accentColor: String = "blue"
+    @AppStorage("apiBaseURL") private var apiBaseURL: String = APIConfig.defaultBaseURL
     @State private var oldPassword = ""
     @State private var newPassword = ""
     @State private var message: String?
@@ -163,7 +166,44 @@ struct SettingsView: View {
                     Text("Тёмная").tag("dark")
                 }
                 .pickerStyle(.segmented)
-                Text("Размер шрифта и тема применяются сразу во всём приложении.")
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Цвет акцента")
+                    HStack(spacing: 16) {
+                        ForEach(AppAccent.options, id: \.key) { option in
+                            Button {
+                                accentColor = option.key
+                            } label: {
+                                VStack(spacing: 4) {
+                                    Circle()
+                                        .fill(AppAccent.color(option.key))
+                                        .frame(width: 28, height: 28)
+                                        .overlay(
+                                            Circle().stroke(
+                                                Color.primary,
+                                                lineWidth: accentColor == option.key ? 2 : 0
+                                            )
+                                        )
+                                    Text(option.title).font(.caption2)
+                                }
+                                .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(option.title)
+                        }
+                    }
+                }
+                Text("Размер шрифта, тема и цвет акцента применяются сразу во всём приложении.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section("Подключение к серверу") {
+                TextField("http://192.168.1.10:8000", text: $apiBaseURL)
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Button("Сбросить на адрес по умолчанию") {
+                    apiBaseURL = APIConfig.defaultBaseURL
+                }
+                Text("Для iPhone укажите IP Mac в локальной сети. Backend должен быть запущен с --host 0.0.0.0.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Сменить пароль") {
@@ -209,22 +249,135 @@ struct HelpView: View {
     }
 }
 
-struct UserGuideView: View {
-    let guide = """
-    1. Аутентификация: введите логин и пароль, нажмите «Войти».
-    2. Меню «Данные»: выберите справочник или таблицу. Доступные действия зависят от роли.
-    3. Добавление: нажмите «+», заполните обязательные поля и сохраните.
-    4. Изменение: свайп по записи влево, нажмите «Изм.».
-    5. Удаление: свайп по записи влево, нажмите «Удалить» и подтвердите в системе.
-    6. Поиск: используйте строку поиска сверху. Сортировка — меню «Сорт.».
-    7. Документы: выберите готовый SQL-запрос или введите SELECT/WITH запрос, нажмите «Выполнить» или «Экспорт CSV».
-    8. Аналитика: выберите фильтры, обновите данные или экспортируйте графики в PNG.
-    9. Разное: измените размер шрифта и тему оформления либо смените пароль. «Выход из профиля» возвращает на экран входа.
-    10. Роли: admin — полный доступ; manager — работа с данными (кроме пособий); viewer — только просмотр.
-    11. База данных: PostgreSQL «hr-agency» с таблицами предметной области из предыдущих работ.
-    """
+struct GuideStep: Identifiable {
+    let id = UUID()
+    let number: Int
+    let title: String
+    let text: String
+    let image: String?
+}
+
+struct GuideImageView: View {
+    let name: String
+
     var body: some View {
-        ScrollView { Text(guide).padding().frame(maxWidth: .infinity, alignment: .leading) }
-            .navigationTitle("Руководство")
+        if let url = Bundle.main.url(
+            forResource: name,
+            withExtension: "png",
+            subdirectory: "GuideScreenshots"
+        ), let image = UIImage(contentsOfFile: url.path) {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: .infinity)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(Color.secondary.opacity(0.25), lineWidth: 1)
+                )
+                .padding(.top, 4)
+                .accessibilityLabel("Скриншот: \(name)")
+        }
+    }
+}
+
+struct UserGuideView: View {
+    @AppStorage("accentColor") private var accentColor: String = "blue"
+
+    private let steps: [GuideStep] = [
+        GuideStep(
+            number: 1,
+            title: "Вход в систему",
+            text: "Запустите приложение и введите логин и пароль тестовой учетной записи, например admin / password123. Нажмите «Войти».",
+            image: "01_login"
+        ),
+        GuideStep(
+            number: 2,
+            title: "Выбор раздела данных",
+            text: "Вкладка «Данные» содержит справочники, основные таблицы и таблицы связей. Выберите нужный раздел в меню.",
+            image: "02_main_menu"
+        ),
+        GuideStep(
+            number: 3,
+            title: "Просмотр, поиск и сортировка",
+            text: "Откройте таблицу, введите строку в поле поиска или выберите столбец в меню «Сорт.». Внешние ключи показываются читаемыми названиями.",
+            image: "07_candidates"
+        ),
+        GuideStep(
+            number: 4,
+            title: "Добавление записи",
+            text: "Нажмите «+». Обязательные поля отмечены звездочкой. Часть значений подставляется автоматически: текущая дата, статус «основной», пол, минимальная зарплата 0, «Без опыта» и другие. Проверьте данные и нажмите «Сохранить».",
+            image: "09_candidate_add"
+        ),
+        GuideStep(
+            number: 5,
+            title: "Изменение и удаление",
+            text: "Смахните запись влево и выберите «Изм.» или «Удалить». Удаление нужно подтвердить в диалоге.",
+            image: nil
+        ),
+        GuideStep(
+            number: 6,
+            title: "Документы",
+            text: "Выберите готовый запрос или введите SELECT/WITH вручную, нажмите «Выполнить». Результат можно выгрузить в CSV.",
+            image: "04_documents"
+        ),
+        GuideStep(
+            number: 7,
+            title: "Аналитика",
+            text: "Задайте период регистрации, город, тип вакансии и статус кандидата. Дашборд покажет сводку, динамику регистраций и четыре диаграммы. Доступны обновление, автообновление каждые 30 секунд и экспорт в PNG или PDF.",
+            image: "03_analytics"
+        ),
+        GuideStep(
+            number: 8,
+            title: "Настройки",
+            text: "В разделе «Разное» измените размер шрифта, тему оформления и цвет акцента, укажите адрес сервера, смените пароль или выйдите из профиля.",
+            image: "06_settings"
+        ),
+        GuideStep(
+            number: 9,
+            title: "Справка и аудит",
+            text: "Раздел «Справка» содержит сведения о программе и это руководство. Администратор дополнительно видит журнал аудита в разделе «Данные → Администрирование».",
+            image: "05_help"
+        ),
+    ]
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("Пошаговые инструкции по работе с приложением «Кадровое агентство».")
+                    .foregroundStyle(.secondary)
+
+                ForEach(steps) { step in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 8) {
+                            Text("Шаг \(step.number)")
+                                .font(.caption.bold())
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(AppAccent.color(accentColor).opacity(0.15))
+                                .foregroundStyle(AppAccent.color(accentColor))
+                                .clipShape(Capsule())
+                            Text(step.title).font(.headline)
+                        }
+                        Text(step.text)
+                        if let image = step.image {
+                            GuideImageView(name: image)
+                        }
+                    }
+                    Divider()
+                }
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Роли пользователей").font(.headline)
+                    Text("admin — полный доступ, включая журнал аудита; manager — работа с данными и документами (кроме назначения пособий); viewer — только просмотр.")
+                    Text("Журнал аудита доступен администратору в разделе «Данные → Администрирование».")
+                    Text("Справка → «О программе» содержит сведения о версии и стеке приложения.")
+                }
+                .font(.subheadline)
+            }
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .navigationTitle("Руководство")
     }
 }

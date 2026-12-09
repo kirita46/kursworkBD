@@ -26,6 +26,37 @@ enum DemoMode {
     static var showAudit: Bool {
         ProcessInfo.processInfo.arguments.contains("-audit")
     }
+
+    /// Открыть форму добавления записи — используется для скриншотов.
+    static var openEditor: Bool {
+        ProcessInfo.processInfo.arguments.contains("-editor")
+    }
+
+    /// Сразу открыть руководство пользователя — используется для скриншотов.
+    static var openGuide: Bool {
+        ProcessInfo.processInfo.arguments.contains("-guide")
+    }
+
+    /// Прокрутить аналитику к графикам — используется для скриншотов.
+    static var analyticsCharts: Bool {
+        ProcessInfo.processInfo.arguments.contains("-charts")
+    }
+}
+
+enum AppAccent {
+    static let options: [(key: String, title: String)] = [
+        ("blue", "Синий"), ("green", "Зелёный"),
+        ("orange", "Оранжевый"), ("purple", "Фиолетовый"),
+    ]
+
+    static func color(_ key: String) -> Color {
+        switch key {
+        case "green": return .green
+        case "orange": return .orange
+        case "purple": return .purple
+        default: return .blue
+        }
+    }
 }
 
 @main
@@ -33,6 +64,7 @@ struct CadetAgencyApp: App {
     @StateObject private var session = SessionStore()
     @AppStorage("fontScale") private var fontScale: Double = 1.0
     @AppStorage("appTheme") private var appTheme: String = "system"
+    @AppStorage("accentColor") private var accentColor: String = "blue"
 
     var body: some Scene {
         WindowGroup {
@@ -40,6 +72,7 @@ struct CadetAgencyApp: App {
                 .environmentObject(session)
                 .environment(\.dynamicTypeSize, dynamicType(for: fontScale))
                 .preferredColorScheme(colorScheme(for: appTheme))
+                .tint(AppAccent.color(accentColor))
         }
     }
 

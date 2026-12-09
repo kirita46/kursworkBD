@@ -1,8 +1,16 @@
 import Foundation
 
 enum APIConfig {
-    // For iOS Simulator use localhost. For real iPhone set your Mac LAN IP, e.g. http://192.168.1.10:8000
-    static let baseURL = "http://127.0.0.1:8000"
+    // Адрес backend по умолчанию. Для iPhone укажите IP Mac в локальной сети:
+    // Настройки → Wi-Fi → Details → TCP/IP, либо команда `ipconfig getifaddr en0`.
+    static let defaultBaseURL = "http://127.0.0.1:8000"
+
+    static var baseURL: String {
+        let saved = (UserDefaults.standard.string(forKey: "apiBaseURL") ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !saved.isEmpty else { return defaultBaseURL }
+        return saved.hasSuffix("/") ? String(saved.dropLast()) : saved
+    }
 }
 
 enum APIError: LocalizedError {
@@ -86,8 +94,10 @@ final class SessionStore: ObservableObject {
             let body = try JSONEncoder().encode(LoginRequest(username: username, password: password))
             let res: LoginResponse = try await APIClient.shared.request("/api/login", method: "POST", body: body)
             token = res.token
-            user = res.user
+            // Пользователь и права должны быть загружены до переключения
+            // интерфейса, иначе первые экраны получают пустые права.
             try await loadMeta()
+            user = res.user
         } catch {
             self.error = error.localizedDescription
         }
